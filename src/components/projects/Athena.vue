@@ -7,6 +7,7 @@ export const meta: ProjectMeta = { title: 'Athena', date: '2026-05' }
 <script setup lang="ts">
 import ProjectCard from '@/components/ProjectCard.vue'
 import GithubLink from '@/components/Links/GithubLink.vue'
+import WebsiteLink from '@/components/Links/WebsiteLink.vue'
 import Badge from '@/components/UI/Badge.vue'
 import LanguageBadge from '@/components/UI/LanguageBadge.vue'
 </script>
@@ -53,10 +54,12 @@ import LanguageBadge from '@/components/UI/LanguageBadge.vue'
             <Badge label="SSG" />
             <Badge label="GitHub Actions" />
             <Badge label="GitHub Pages" />
+            <Badge label="AI-assisted with Claude" color="#D97757" />
         </template>
 
         <template #links>
             <GithubLink link="https://github.com/joerivanarkel/Athena" />
+            <WebsiteLink link="https://joerivanarkel.github.io/Athena/" />
         </template>
     </ProjectCard>
 </template>
