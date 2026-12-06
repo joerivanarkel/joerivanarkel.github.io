@@ -48,7 +48,7 @@ import LanguageBadge from '@/components/UI/LanguageBadge.vue'
             </p>
             <p>
                 One Blazor UI runs in two hosts: a .NET MAUI Blazor Hybrid app that GitHub Actions builds
-                into an APK, and a Blazor WebAssembly PWA on GitHub Pages that works offline.
+                into an APK, and a Blazor WebAssembly website on GitHub Pages that works offline.
             </p>
         </template>
 
@@ -58,8 +58,8 @@ import LanguageBadge from '@/components/UI/LanguageBadge.vue'
             <Badge label="Blazor" />
             <Badge label="WebAssembly" />
             <Badge label="Android" />
-            <Badge label="PWA" />
             <Badge label="GitHub Actions" />
+            <Badge label="AI-assisted with Claude" color="#D97757" />
         </template>
 
         <template #links>

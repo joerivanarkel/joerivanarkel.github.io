@@ -11,7 +11,7 @@
 3. Fill in the slots of `ProjectCard`:
    - `#summary`: short teaser on the card.
    - `#details`: full description in the popup (falls back to the default slot).
-   - `#badges`: shown on the card and in the popup. `LanguageBadge` looks up its colour in `src/data/languages.ts`; add new languages there.
+   - `#badges`: shown on the card and in the popup. `LanguageBadge` looks up its colour in `src/data/languages.ts`; add new languages there. `Badge` takes an optional `color` that tints it (e.g. `color="#D97757"` for "AI-assisted with Claude").
    - `#links`: shown in the popup. Use `GithubLink`, `WebsiteLink` (shows the host name) or `DownloadLink` (with a `label`, e.g. an APK on a releases page).
 4. Run `npm run build`. `vue-tsc` fails on unused imports, so remove imports you do not use.
 
