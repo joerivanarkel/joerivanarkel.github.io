@@ -21,3 +21,15 @@
         border-color: var(--card-border-hover, var(--card-border));
     }
 }
+
+.badge.tinted {
+    color: var(--badge-color);
+    border-color: var(--badge-color);
+    background-color: color-mix(in srgb, var(--badge-color) 12%, transparent);
+    font-weight: 600;
+
+    &:hover {
+        border-color: var(--badge-color);
+        background-color: color-mix(in srgb, var(--badge-color) 20%, transparent);
+    }
+}

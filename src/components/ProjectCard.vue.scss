@@ -63,3 +63,19 @@ h4 {
 .details :deep(p) {
     line-height: 1.6;
 }
+.heading {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.875rem;
+}
+
+.project-icon {
+    flex: none;
+    width: 3rem;
+    height: 3rem;
+    border-radius: 22%;
+}
+
+.links {
+    flex-wrap: wrap;
+}

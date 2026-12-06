@@ -16,6 +16,7 @@ import type { ProjectMeta } from '@/types/project'
 export const meta: ProjectMeta = {
     title: 'Title',
     date: '2024-01',
+    // icon,  // optional square app icon: import icon from '@/assets/projects/<name>/icon.png'
     // images: [{ src: home, alt: 'Home page', caption: 'Optional caption' }],
 }
 </script>
@@ -29,7 +30,7 @@ import LanguageBadge from '@/components/UI/LanguageBadge.vue'
 </script>
 
 <template>
-    <ProjectCard :title="meta.title" underTitle="Category" :date="meta.date" :images="meta.images">
+    <ProjectCard :title="meta.title" underTitle="Category" :date="meta.date" :images="meta.images" :icon="meta.icon">
         <template #summary>
             <p>One-line teaser.</p>
         </template>
