@@ -1,12 +1,27 @@
 <script lang="ts">
 import type { ProjectMeta } from '@/types/project'
 
-export const meta: ProjectMeta = { title: 'Athena', date: '2026-05' }
+import index from '@/assets/projects/athena/index.webp'
+import article from '@/assets/projects/athena/article.webp'
+import language from '@/assets/projects/athena/language.webp'
+import statesGeneral from '@/assets/projects/athena/states-general.webp'
+
+export const meta: ProjectMeta = {
+    title: 'Athena',
+    date: '2026-05',
+    images: [
+        { src: index, alt: 'Encyclopedia index grouped by category', caption: 'The index of the encyclopedia' },
+        { src: article, alt: 'Article about the deity Romis with an image and infobox', caption: 'An article with an infobox, pronunciation and wikilinks' },
+        { src: language, alt: 'Language article with an orthography table and table of contents', caption: 'A language article: tables and an auto-generated table of contents' },
+        { src: statesGeneral, alt: 'Article about the States-General with nested lists', caption: 'Longer articles with sections and sub-headings' },
+    ],
+}
 </script>
 
 <script setup lang="ts">
 import ProjectCard from '@/components/ProjectCard.vue'
 import GithubLink from '@/components/Links/GithubLink.vue'
+import WebsiteLink from '@/components/Links/WebsiteLink.vue'
 import Badge from '@/components/UI/Badge.vue'
 import LanguageBadge from '@/components/UI/LanguageBadge.vue'
 </script>
@@ -53,10 +68,12 @@ import LanguageBadge from '@/components/UI/LanguageBadge.vue'
             <Badge label="SSG" />
             <Badge label="GitHub Actions" />
             <Badge label="GitHub Pages" />
+            <Badge label="AI-assisted with Claude" color="#D97757" />
         </template>
 
         <template #links>
             <GithubLink link="https://github.com/joerivanarkel/Athena" />
+            <WebsiteLink link="https://joerivanarkel.github.io/Athena/" />
         </template>
     </ProjectCard>
 </template>
