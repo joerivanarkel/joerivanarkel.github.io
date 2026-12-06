@@ -6,12 +6,13 @@
    - `title` (required): shown on the card, in the popup and in the sidebar TOC.
    - `date` (required): ISO `YYYY-MM` or `YYYY-MM-DD`. Sorting is newest first.
    - `order` (optional): tiebreaker for equal dates, higher first.
+   - `icon` (optional): a square app icon, shown next to the title on the card and in the popup. Import it like an image and also pass `:icon="meta.icon"` to `ProjectCard`.
    - `images` (optional): `[{ src, alt, caption? }]`.
 3. Fill in the slots of `ProjectCard`:
    - `#summary`: short teaser on the card.
    - `#details`: full description in the popup (falls back to the default slot).
    - `#badges`: shown on the card and in the popup. `LanguageBadge` looks up its colour in `src/data/languages.ts`; add new languages there.
-   - `#links`: shown in the popup.
+   - `#links`: shown in the popup. Use `GithubLink`, `WebsiteLink` (shows the host name) or `DownloadLink` (with a `label`, e.g. an APK on a releases page).
 4. Run `npm run build`. `vue-tsc` fails on unused imports, so remove imports you do not use.
 
 ## Anchor ids and the TOC

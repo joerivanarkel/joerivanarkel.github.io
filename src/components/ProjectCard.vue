@@ -8,9 +8,14 @@
         @keydown.enter.self.prevent="open = true"
         @keydown.space.self.prevent="open = true"
     >
-        <h2>{{ title }}</h2>
-        <h3>{{ underTitle }}</h3>
-        <h4>{{ formattedDate }}</h4>
+        <div class="heading">
+            <img v-if="icon" :src="icon" alt="" class="project-icon" />
+            <div>
+                <h2>{{ title }}</h2>
+                <h3>{{ underTitle }}</h3>
+                <h4>{{ formattedDate }}</h4>
+            </div>
+        </div>
         <div v-if="$slots.summary" class="summary"><slot name="summary"></slot></div>
         <div v-if="$slots.badges" class="badges">
             <slot name="badges"></slot>
@@ -19,9 +24,14 @@
     </div>
 
     <Modal v-model="open" :label="title">
-        <h2 class="modal-title">{{ title }}</h2>
-        <h3>{{ underTitle }}</h3>
-        <h4>{{ formattedDate }}</h4>
+        <div class="heading">
+            <img v-if="icon" :src="icon" alt="" class="project-icon" />
+            <div>
+                <h2 class="modal-title">{{ title }}</h2>
+                <h3>{{ underTitle }}</h3>
+                <h4>{{ formattedDate }}</h4>
+            </div>
+        </div>
         <div class="details">
             <slot name="details"><slot></slot></slot>
         </div>
@@ -47,6 +57,8 @@ const props = withDefaults(defineProps<{
     /** ISO date: YYYY-MM or YYYY-MM-DD */
     date?: string
     images?: ProjectImage[]
+    /** Square app icon shown next to the title */
+    icon?: string
 }>(), {
     title: 'Project',
     underTitle: '',
