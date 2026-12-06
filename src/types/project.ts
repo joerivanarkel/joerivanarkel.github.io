@@ -11,6 +11,8 @@ export interface ProjectMeta {
     date: string
     /** Optional tiebreaker for projects with the same date (higher first) */
     order?: number
+    /** Optional group name: projects with the same group are shown together under that heading (e.g. 'Scoresheets') */
+    group?: string
     /** Optional square app icon shown next to the title on the card and in the popup */
     icon?: string
     /** Optional screenshots shown in the project popup */

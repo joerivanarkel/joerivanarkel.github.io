@@ -17,14 +17,14 @@ Projects are drop-in components, not data in a central list.
 | Piece | Role |
 | --- | --- |
 | `src/components/projects/*.vue` | One file per project. Exports `meta` and renders a `ProjectCard`. |
-| `src/data/projects.ts` | Globs the folder (`import.meta.glob`, eager), skips `_*.vue`, derives each anchor id from the file name, sorts by `meta.date` descending then `meta.order`. Exports `projects`. |
-| `src/components/Projects.vue` | Renders every entry, wrapped in a `<div :id>` anchor. |
-| `src/components/MenuBar.vue` | Builds the sidebar TOC (sub-list under "Projects") from the same `projects` list. |
+| `src/data/projects.ts` | Globs the folder (`import.meta.glob`, eager), skips `_*.vue`, derives each anchor id from the file name, sorts by `meta.date` descending then `meta.order`. Exports `projects`, and `projectSections`, which gathers projects that share `meta.group` into one section. |
+| `src/components/Projects.vue` | Renders `projectSections`: each project in a `<div :id>` anchor, and each group as a framed `<section>` with a heading. |
+| `src/components/MenuBar.vue` | Builds the sidebar TOC (sub-list under "Projects", groups nested) from the same `projectSections`. |
 | `src/components/ProjectCard.vue` | Card summary; click opens a `UI/Modal` with details, `UI/ImageGallery`, badges and links. |
 | `src/types/project.ts` | `ProjectMeta` and `ProjectImage` types. |
 | `src/data/languages.ts` | Language name to badge colour, used by `UI/LanguageBadge`. |
 
-Because the page and the TOC both read `projects`, adding or removing a file updates both. See [adding-a-project.md](adding-a-project.md).
+Because the page and the TOC both read `projectSections`, adding or removing a file updates both. See [adding-a-project.md](adding-a-project.md).
 
 ## UI components
 

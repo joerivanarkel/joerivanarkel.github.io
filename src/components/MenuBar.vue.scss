@@ -72,6 +72,14 @@ nav ul.sub-menu {
     }
 }
 
+nav ul.sub-menu a.group-link {
+    font-weight: 600;
+}
+
+nav ul.sub-menu.group-menu {
+    margin: 0 0 0.2rem 0.9rem;
+}
+
 .menu-footer {
     display: flex;
     justify-content: flex-start;

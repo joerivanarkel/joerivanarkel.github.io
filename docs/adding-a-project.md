@@ -6,6 +6,7 @@
    - `title` (required): shown on the card, in the popup and in the sidebar TOC.
    - `date` (required): ISO `YYYY-MM` or `YYYY-MM-DD`. Sorting is newest first.
    - `order` (optional): tiebreaker for equal dates, higher first.
+   - `group` (optional): a group name such as `'Scoresheets'`. Projects with the same `group` are shown together in one framed section with that heading, placed where the group's newest project would be, and nested under that heading in the sidebar TOC. Within a group they keep the date and `order` sorting.
    - `icon` (optional): a square app icon, shown next to the title on the card and in the popup. Import it like an image and also pass `:icon="meta.icon"` to `ProjectCard`.
    - `images` (optional): `[{ src, alt, caption? }]`.
 3. Fill in the slots of `ProjectCard`:
@@ -17,7 +18,7 @@
 
 ## Anchor ids and the TOC
 
-The anchor id comes from the file name: `VanarkelNet.vue` becomes `#vanarkel-net`. The sidebar TOC is generated from the same list, so no other file needs editing. Renaming a file changes its anchor.
+The anchor id comes from the file name: `VanarkelNet.vue` becomes `#vanarkel-net`. The sidebar TOC is generated from the same list, so no other file needs editing. Renaming a file changes its anchor. A group gets the anchor `#group-<name>` (e.g. `#group-scoresheets`).
 
 ## Images
 

@@ -39,3 +39,35 @@ export const projects: ProjectEntry[] = Object.entries(modules)
         b.meta.date.localeCompare(a.meta.date) ||
         (b.meta.order ?? 0) - (a.meta.order ?? 0)
     )
+
+export interface ProjectGroup {
+    /** Anchor id, derived from the group name (e.g. "Scoresheets" -> group-scoresheets) */
+    id: string
+    title: string
+    /** Members, newest first */
+    projects: ProjectEntry[]
+}
+
+/** One item on the page: a single project, or a group of projects that share meta.group. */
+export type ProjectSection =
+    | { kind: 'project'; project: ProjectEntry }
+    | { kind: 'group'; group: ProjectGroup }
+
+function toGroupId(title: string): string {
+    return 'group-' + title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
+}
+
+/**
+ * The page and TOC layout: projects in date order, except that projects with the same
+ * meta.group are gathered into one section, placed where its newest member would be.
+ */
+export const projectSections: ProjectSection[] = projects.reduce<ProjectSection[]>((sections, p) => {
+    const title = p.meta.group
+    if (!title) return [...sections, { kind: 'project', project: p }]
+    const existing = sections.find(s => s.kind === 'group' && s.group.title === title)
+    if (existing?.kind === 'group') {
+        existing.group.projects.push(p)
+        return sections
+    }
+    return [...sections, { kind: 'group', group: { id: toGroupId(title), title, projects: [p] } }]
+}, [])

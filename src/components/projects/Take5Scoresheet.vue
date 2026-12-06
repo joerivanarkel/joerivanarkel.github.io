@@ -9,6 +9,7 @@ import desktopResult from '@/assets/projects/take5-scoresheet/desktop-result.web
 export const meta: ProjectMeta = {
     title: 'Take 5 Scoresheet',
     date: '2026-12',
+    group: 'Scoresheets',
     order: 1,
     icon,
     images: [

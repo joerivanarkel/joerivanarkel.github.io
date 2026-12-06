@@ -1,0 +1,25 @@
+.project-anchor {
+    scroll-margin-top: 1rem;
+}
+
+.project-group {
+    margin: 1.5em 0;
+    padding: 0.25rem 1rem;
+    border: 1px dashed var(--card-border);
+    border-radius: 10px;
+}
+
+.group-title {
+    margin: 0.75rem 0 0;
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted-color);
+}
+
+@media (max-width: 768px) {
+    .project-group {
+        padding: 0.25rem 0.6rem;
+    }
+}

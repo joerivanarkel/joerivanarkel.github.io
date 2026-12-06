@@ -9,6 +9,7 @@ import desktopResult from '@/assets/projects/flip7-scoresheet/desktop-result.web
 export const meta: ProjectMeta = {
     title: 'Flip 7 Scoresheet',
     date: '2026-12',
+    group: 'Scoresheets',
     icon,
     images: [
         { src: phoneGame, alt: 'Setup, score entry and standings on a phone', caption: 'Set up players, enter each round, see the standings with insights' },
