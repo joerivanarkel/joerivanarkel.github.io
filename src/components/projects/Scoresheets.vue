@@ -49,9 +49,7 @@ import LanguageBadge from '@/components/UI/LanguageBadge.vue'
                 (bids before the round, tricks after) and negative scores came from the same definitions.
             </p>
             <p>
-                Every game has its own colours, in light and dark mode, and the app is in English and Dutch. It
-                started as two separate apps, Flip 7 Scoresheet and Take 5 Scoresheet, which were merged into this
-                one. One Blazor UI runs in a .NET MAUI Blazor Hybrid app that GitHub Actions builds into an APK,
+                Every game has its own colours, in light and dark mode, and the app is in English and Dutch. One Blazor UI runs in a .NET MAUI Blazor Hybrid app that GitHub Actions builds into an APK,
                 and in a Blazor WebAssembly website on GitHub Pages that works offline. Playwright plays every game
                 through at phone, tablet and desktop size. An unofficial app, not affiliated with the games'
                 publishers.
