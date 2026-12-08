@@ -1,8 +1,20 @@
 <script lang="ts">
 import type { ProjectMeta } from '@/types/project'
+import icon from '@/assets/projects/vanarkel-net/icon.png'
+import home from '@/assets/projects/vanarkel-net/home.webp'
+import blog from '@/assets/projects/vanarkel-net/blog.webp'
+import phone from '@/assets/projects/vanarkel-net/phone.webp'
 
-// Logo and screenshots: add files to src/assets/projects/vanarkel-net/, import them and fill in `icon` / `images`.
-export const meta: ProjectMeta = { title: 'Vanarkel.net', date: '2023-12' }
+export const meta: ProjectMeta = {
+    title: 'Vanarkel.net',
+    date: '2023-12',
+    icon,
+    images: [
+        { src: home, alt: 'Home page of Van Arkel.NET', caption: 'Home page' },
+        { src: blog, alt: 'Blog overview with articles', caption: 'Blog' },
+        { src: phone, alt: 'Home page on a phone', caption: 'On a phone' },
+    ],
+}
 </script>
 
 <script setup lang="ts">
@@ -16,13 +28,15 @@ import LanguageBadge from '@/components/UI/LanguageBadge.vue'
 <template>
     <ProjectCard :title="meta.title" underTitle="Front-end" :date="meta.date" :images="meta.images" :icon="meta.icon">
         <template #summary>
-            <p>My personal website and blog. Started as a Lit app, since rewritten in Astro.</p>
+            <p>The Van Arkel.NET website and blog. Started as a Lit app, since rewritten in Astro.</p>
         </template>
 
         <template #details>
             <p>
-                Vanarkel.net is my personal website, used to showcase my
-                projects and to blog about my experiences.
+                Vanarkel.net is the website of Van Arkel.NET, a compact software
+                agency specialised in C#, .NET and Azure. It presents the
+                services and projects and hosts a blog with articles on .NET,
+                Azure and architecture.
             </p>
 
             <p>
