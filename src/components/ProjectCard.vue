@@ -9,7 +9,10 @@
         @keydown.space.self.prevent="open = true"
     >
         <div class="heading">
-            <img v-if="icon" :src="icon" alt="" class="project-icon" />
+            <template v-if="icon">
+                <img :src="icon" alt="" :class="['project-icon', { 'icon-dark': iconLight }]" />
+                <img v-if="iconLight" :src="iconLight" alt="" class="project-icon icon-light" />
+            </template>
             <div>
                 <h2>{{ title }}</h2>
                 <h3>{{ underTitle }}</h3>
@@ -25,7 +28,10 @@
 
     <Modal v-model="open" :label="title">
         <div class="heading">
-            <img v-if="icon" :src="icon" alt="" class="project-icon" />
+            <template v-if="icon">
+                <img :src="icon" alt="" :class="['project-icon', { 'icon-dark': iconLight }]" />
+                <img v-if="iconLight" :src="iconLight" alt="" class="project-icon icon-light" />
+            </template>
             <div>
                 <h2 class="modal-title">{{ title }}</h2>
                 <h3>{{ underTitle }}</h3>
@@ -59,6 +65,8 @@ const props = withDefaults(defineProps<{
     images?: ProjectImage[]
     /** Square app icon shown next to the title */
     icon?: string
+    /** Optional icon variant shown instead of `icon` in light mode */
+    iconLight?: string
 }>(), {
     title: 'Project',
     underTitle: '',

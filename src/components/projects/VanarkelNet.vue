@@ -1,6 +1,7 @@
 <script lang="ts">
 import type { ProjectMeta } from '@/types/project'
 import icon from '@/assets/projects/vanarkel-net/icon.png'
+import iconLight from '@/assets/projects/vanarkel-net/icon-light-mode.png'
 import home from '@/assets/projects/vanarkel-net/home.webp'
 import blog from '@/assets/projects/vanarkel-net/blog.webp'
 import phone from '@/assets/projects/vanarkel-net/phone.webp'
@@ -9,6 +10,7 @@ export const meta: ProjectMeta = {
     title: 'Vanarkel.net',
     date: '2023-12',
     icon,
+    iconLight,
     images: [
         { src: home, alt: 'Home page of Van Arkel.NET', caption: 'Home page' },
         { src: blog, alt: 'Blog overview with articles', caption: 'Blog' },
@@ -26,7 +28,7 @@ import LanguageBadge from '@/components/UI/LanguageBadge.vue'
 </script>
 
 <template>
-    <ProjectCard :title="meta.title" underTitle="Front-end" :date="meta.date" :images="meta.images" :icon="meta.icon">
+    <ProjectCard :title="meta.title" underTitle="Front-end" :date="meta.date" :images="meta.images" :icon="meta.icon" :iconLight="meta.iconLight">
         <template #summary>
             <p>The Van Arkel.NET website and blog. Started as a Lit app, since rewritten in Astro.</p>
         </template>
