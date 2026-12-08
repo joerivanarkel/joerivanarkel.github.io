@@ -31,7 +31,7 @@ Because the page and the TOC both read `projects`, adding or removing a file upd
 - `UI/Modal.vue`: teleported dialog. Esc, backdrop click and the close button close it; it locks body scroll, moves focus in, traps Tab and restores focus on close.
 - `UI/ImageGallery.vue`: thumbnail grid plus lightbox (arrow keys, Esc closes only the lightbox).
 - `UI/Badge.vue`, `UI/LanguageBadge.vue`, `Links/GithubLink.vue`, `Links/WebsiteLink.vue`, `Links/DownloadLink.vue`: small building blocks used inside project slots.
-- `ProjectCard` shows an optional `icon` (square app icon) next to the title.
+- `ProjectCard` shows an optional `icon` (square app icon) next to the title. An optional `iconLight` replaces it in light mode (CSS swap on `[data-theme="light"]`).
 
 ## Build and deploy
 

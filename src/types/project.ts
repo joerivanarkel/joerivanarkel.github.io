@@ -13,6 +13,8 @@ export interface ProjectMeta {
     order?: number
     /** Optional square app icon shown next to the title on the card and in the popup */
     icon?: string
+    /** Optional icon variant for light mode (`icon` is used in dark mode and as the fallback) */
+    iconLight?: string
     /** Optional screenshots shown in the project popup */
     images?: ProjectImage[]
 }

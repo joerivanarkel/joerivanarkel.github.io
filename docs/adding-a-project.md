@@ -7,6 +7,7 @@
    - `date` (required): ISO `YYYY-MM` or `YYYY-MM-DD`. Sorting is newest first.
    - `order` (optional): tiebreaker for equal dates, higher first.
    - `icon` (optional): a square app icon, shown next to the title on the card and in the popup. Import it like an image and also pass `:icon="meta.icon"` to `ProjectCard`.
+   - `iconLight` (optional): a variant of the icon for light mode. `icon` is used in dark mode (and as the fallback); pass `:iconLight="meta.iconLight"` as well.
    - `images` (optional): `[{ src, alt, caption? }]`.
 3. Fill in the slots of `ProjectCard`:
    - `#summary`: short teaser on the card.

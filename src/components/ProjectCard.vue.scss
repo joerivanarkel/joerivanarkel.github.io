@@ -76,6 +76,20 @@ h4 {
     border-radius: 22%;
 }
 
+.icon-light {
+    display: none;
+}
+
+:root[data-theme="light"] {
+    .icon-dark {
+        display: none;
+    }
+
+    .icon-light {
+        display: block;
+    }
+}
+
 .links {
     flex-wrap: wrap;
 }
