@@ -3,15 +3,33 @@ name: Build Vue
 on: [push]
 
 permissions:
-  contents: write
-  pages: write
-  id-token: write
-  pull-requests: write
+  contents: read
 
 jobs:
+  # Every branch is built, so a pull request shows whether it still works.
+  build:
+    runs-on: ubuntu-latest
+    name: Build
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+
+  # Only main goes live.
   build_vue:
+    if: github.ref == 'refs/heads/main'
+    needs: build
     runs-on: ubuntu-latest
     name: Build Vue
+    permissions:
+      contents: write
+      pages: write
+      id-token: write
+      pull-requests: write
     steps:
       - uses: actions/checkout@v2
       - id: Build-Vue

@@ -37,7 +37,7 @@ Because the page and the TOC both read `projects`, adding or removing a file upd
 
 - `npm run dev` serves on port 8080.
 - `npm run build` runs `vue-tsc` (strict, unused imports are errors) then `vite build`.
-- `.github/workflows/main.yml` builds on every push using `xRealNeon/VuePagesAction`.
+- `.github/workflows/main.yml` builds every push on every branch. Only a push to `main` is deployed, with `xRealNeon/VuePagesAction`, which pushes the build to the `gh-pages` branch.
 
 ## Known loose ends
 
