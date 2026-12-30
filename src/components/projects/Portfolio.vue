@@ -1,7 +1,18 @@
 <script lang="ts">
 import type { ProjectMeta } from '@/types/project'
+import home from '@/assets/projects/portfolio/home.webp'
+import popup from '@/assets/projects/portfolio/popup.webp'
+import light from '@/assets/projects/portfolio/light.webp'
 
-export const meta: ProjectMeta = { title: 'Portfolio', date: '2024-01' }
+export const meta: ProjectMeta = {
+    title: 'Portfolio',
+    date: '2024-01',
+    images: [
+        { src: home, alt: 'Introduction and the first project in dark mode', caption: 'The page in dark mode, with every project in the sidebar' },
+        { src: popup, alt: 'Popup with the details, screenshots and badges of a project', caption: 'Every project opens in a popup with details, screenshots and links' },
+        { src: light, alt: 'Project cards in light mode', caption: 'The project cards in light mode' },
+    ],
+}
 </script>
 
 <script setup lang="ts">
@@ -19,12 +30,19 @@ import LanguageBadge from '@/components/UI/LanguageBadge.vue'
         </template>
 
         <template #details>
-        <p>
-            The portfolio you are currently looking at. It is a Vue 3 application
-            that uses Vite as a bundler. It is deployed on GitHub Pages, using a
-            GitHub Action that takes the <code>dist</code> folder and
-            pushes it to the <code>gh-pages</code> branch.
-        </p>
+            <p>
+                The portfolio you are currently looking at: a single page built with Vue 3, TypeScript and SCSS, with
+                Vite as the bundler. It follows the light or dark mode of your device, and you can switch it yourself.
+            </p>
+            <p>
+                Every project is one drop-in file with its own title, date, text and screenshots. The page finds these
+                files by itself, sorts them by date and builds the sidebar from the same list, so adding a project
+                means adding one file. The popup and the image gallery work with the keyboard too.
+            </p>
+            <p>
+                GitHub Actions builds every push. What lands on <code>main</code> is pushed to the
+                <code>gh-pages</code> branch and served by GitHub Pages.
+            </p>
         </template>
 
         <template #badges>
@@ -32,7 +50,9 @@ import LanguageBadge from '@/components/UI/LanguageBadge.vue'
             <LanguageBadge label="TypeScript" />
             <LanguageBadge label="SCSS" />
             <Badge label="Vite" />
+            <Badge label="GitHub Actions" />
             <Badge label="GitHub Pages" />
+            <Badge label="AI-assisted with Claude" color="#D97757" />
         </template>
 
         <template #links>
