@@ -1,0 +1,25 @@
+// Run by .github/workflows/renovate.yml. Renovate reads this file from main.
+{
+  $schema: 'https://docs.renovatebot.com/renovate-schema.json',
+  extends: ['config:recommended'],
+
+  // Everything in one PR: majors too, and security fixes come along instead of getting their own.
+  separateMajorMinor: false,
+  vulnerabilityAlerts: { enabled: false },
+  dependencyDashboard: { enabled: false },
+
+  // Every run brings the PR up to date with main, not only when there is a conflict.
+  rebaseWhen: 'behind-base-branch',
+
+  // A merge goes live right away, so give a hijacked release time to be found out.
+  minimumReleaseAge: '3 days',
+
+  packageRules: [
+    {
+      // Last rule that sets a group, so it wins over the groups in config:recommended.
+      matchPackageNames: ['*'],
+      groupName: 'all packages',
+      groupSlug: 'all',
+    },
+  ],
+}

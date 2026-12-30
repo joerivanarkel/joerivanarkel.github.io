@@ -44,3 +44,11 @@ Because the page and the TOC both read `projects`, adding or removing a file upd
 - `vite.config.ts` aliases `~bootstrap`, but bootstrap is not a dependency.
 - `Links/SocialLinks.vue` and `UI/SocialLinks.vue` look duplicated.
 - The workflow's `reponame` is `Portfolio`, which does not match this repo.
+
+## Package updates
+
+`.github/workflows/renovate.yml` runs [Renovate](https://docs.renovatebot.com) every night and keeps one PR, from the branch `renovate/all`, with every npm and GitHub Actions update. New releases are added to that same PR; after a merge the next updates open a new one. Run it by hand from the **Actions** tab. Don't push to that branch: Renovate then stops updating it. Settings are in `.github/renovate.json5`.
+
+The PR is built but not deployed. The build doesn't run the deploy job, so check that the site still goes live after merging an update of an action in that job.
+
+One-time setup: create a [fine-grained token](https://github.com/settings/personal-access-tokens/new) for only this repository, with read and write on *Contents*, *Pull requests*, *Workflows*, *Issues* and *Commit statuses* and read on *Dependabot alerts*, and save it as the repository secret `RENOVATE_TOKEN`. When the token expires, the workflow fails until you replace it.
