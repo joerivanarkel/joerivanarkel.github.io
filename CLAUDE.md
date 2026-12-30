@@ -11,7 +11,7 @@ Personal portfolio: Vue 3 + TypeScript + Vite + SCSS, deployed to GitHub Pages.
 
 Read these before changing the matching area:
 
-- [docs/architecture.md](docs/architecture.md): layout, projects system, UI components, build and deploy, known loose ends
+- [docs/architecture.md](docs/architecture.md): layout, projects system, UI components, build and deploy, package updates, known loose ends
 - [docs/adding-a-project.md](docs/adding-a-project.md): how to add a project, `meta` fields, slots, images, gotchas
 
 Keep the docs up to date when you change the structure they describe.
