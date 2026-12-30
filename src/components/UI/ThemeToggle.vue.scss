@@ -4,6 +4,7 @@
     border-radius: 50%;
     width: 2.5rem;
     height: 2.5rem;
+    padding: 0; // the global button padding leaves no room for the icon
     display: flex;
     align-items: center;
     justify-content: center;
